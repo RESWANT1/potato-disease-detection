@@ -2,7 +2,7 @@
 
 A deep learning research project that classifies potato leaf diseases from real-world field images using a 3-phase transfer learning and domain adaptation pipeline.
 
-**Live Demo:** [Add Streamlit URL here after deployment]
+**Live Demo:**[https://potato-disease-detection-2jdteyaugntcexxazdjcxj.streamlit.app/]
 
 ---
 
