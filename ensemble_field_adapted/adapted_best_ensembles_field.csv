@@ -1,0 +1,2 @@
+type,models,accuracy,precision,recall,f1
+best_weighted,"('densenet121', 'densenet201')",0.8859649122807017,0.8880534670008354,0.8859649122807017,0.8831440072041576

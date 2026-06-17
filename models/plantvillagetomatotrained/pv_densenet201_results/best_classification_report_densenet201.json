@@ -1,0 +1,63 @@
+{
+    "Tomato Early blight leaf": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 200.0
+    },
+    "Tomato Septoria leaf spot": {
+        "precision": 0.9971910112359551,
+        "recall": 1.0,
+        "f1-score": 0.9985935302390999,
+        "support": 355.0
+    },
+    "Tomato leaf": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 319.0
+    },
+    "Tomato leaf bacterial spot": {
+        "precision": 1.0,
+        "recall": 0.9953051643192489,
+        "f1-score": 0.9976470588235294,
+        "support": 426.0
+    },
+    "Tomato leaf late blight": {
+        "precision": 1.0,
+        "recall": 0.9947643979057592,
+        "f1-score": 0.9973753280839895,
+        "support": 382.0
+    },
+    "Tomato leaf mosaic virus": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 75.0
+    },
+    "Tomato leaf yellow virus": {
+        "precision": 0.9953416149068323,
+        "recall": 1.0,
+        "f1-score": 0.9976653696498055,
+        "support": 641.0
+    },
+    "Tomato mold leaf": {
+        "precision": 0.9947643979057592,
+        "recall": 0.9947643979057592,
+        "f1-score": 0.9947643979057592,
+        "support": 191.0
+    },
+    "accuracy": 0.9980687524140595,
+    "macro avg": {
+        "precision": 0.9984121280060683,
+        "recall": 0.998104245016346,
+        "f1-score": 0.998255710587773,
+        "support": 2589.0
+    },
+    "weighted avg": {
+        "precision": 0.9980752352815927,
+        "recall": 0.9980687524140595,
+        "f1-score": 0.998068454062307,
+        "support": 2589.0
+    }
+}

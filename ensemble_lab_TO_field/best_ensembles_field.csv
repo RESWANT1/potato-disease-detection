@@ -1,0 +1,3 @@
+type,models,accuracy,f1
+best_normal,"('densenet121', 'densenet201', 'efficientnetb4')",0.8947368421052632,0.8975389863547758
+best_weighted,"('densenet201', 'efficientnetb4')",0.9035087719298246,0.9035087719298246
