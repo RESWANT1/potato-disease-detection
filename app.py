@@ -6,6 +6,7 @@ from PIL import Image
 import numpy as np
 import matplotlib.pyplot as plt
 import os
+from huggingface_hub import hf_hub_download
 
 # ── Page config ──────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -18,11 +19,13 @@ st.set_page_config(
 CLASS_NAMES = ["Potato Early Blight", "Potato Healthy", "Potato Late Blight"]
 NUM_CLASSES = len(CLASS_NAMES)
 
-MODEL_PATHS = {
-    "DenseNet-121":    "models/potatolab-potatofield/densenet121_field_adapted_best.pth",
-    "DenseNet-201":    "models/potatolab-potatofield/densenet201_field_adapted_best.pth",
-    "EfficientNet-B4": "models/potatolab-potatofield/efficientnetb4_field_adapted_best.pth",
-    "ResNet-101":      "models/potatolab-potatofield/resnet101_field_adapted_best.pth",
+HF_REPO = "reswant/potato-disease-detection"
+
+MODEL_FILES = {
+    "DenseNet-121":    "densenet121_field_adapted_best.pth",
+    "DenseNet-201":    "densenet201_field_adapted_best.pth",
+    "EfficientNet-B4": "efficientnetb4_field_adapted_best.pth",
+    "ResNet-101":      "resnet101_field_adapted_best.pth",
 }
 
 # F1 scores from your experiments used for weighted ensemble
@@ -63,16 +66,17 @@ def build_model(name):
 @st.cache_resource
 def load_models():
     loaded = {}
-    for name, path in MODEL_PATHS.items():
-        if not os.path.exists(path):
-            st.warning(f"Checkpoint not found: {path}")
-            continue
-        m = build_model(name)
-        ckpt = torch.load(path, map_location=DEVICE)
-        state = ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt
-        m.load_state_dict(state, strict=False)
-        m.eval()
-        loaded[name] = m
+    for name, filename in MODEL_FILES.items():
+        try:
+            path = hf_hub_download(repo_id=HF_REPO, filename=filename)
+            m = build_model(name)
+            ckpt = torch.load(path, map_location=DEVICE)
+            state = ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt
+            m.load_state_dict(state, strict=False)
+            m.eval()
+            loaded[name] = m
+        except Exception as e:
+            st.warning(f"Could not load {name}: {e}")
     return loaded
 
 

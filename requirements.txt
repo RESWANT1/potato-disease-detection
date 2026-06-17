@@ -1,7 +1,9 @@
 torch
 torchvision
+streamlit
 numpy
 pandas
 scikit-learn
 Pillow
 matplotlib
+huggingface_hub

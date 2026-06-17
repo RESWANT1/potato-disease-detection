@@ -8,6 +8,9 @@ venv/
 # Data (too large for GitHub)
 data/
 
+# Models (hosted on Hugging Face)
+models/
+
 # Jupyter
 .ipynb_checkpoints/
 
